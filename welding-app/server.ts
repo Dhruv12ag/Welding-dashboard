@@ -265,7 +265,6 @@ app.post("/api/readings", async (req: Request, res: Response) => {
     // 3. Emit to Frontend (Instant Live Update)
     io.emit(`machine-${machineId}`, reading);
 
-
     const machine = await prisma.machine.findUnique({
       where: { id: Number(machineId) },
     });
@@ -362,7 +361,7 @@ app.get("/api/alerts", async (req: Request, res: Response) => {
     });
 
     // Calculate durations for resolved alerts
-    const alertsWithDuration = alerts.map((alert) => ({
+    const alertsWithDuration = alerts.map((alert: any) => ({
       ...alert,
       durationSeconds: alert.durationMs
         ? Number(alert.durationMs) / 1000

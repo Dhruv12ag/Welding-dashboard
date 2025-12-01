@@ -7,9 +7,6 @@ import dynamic from "next/dynamic";
 import { io, Socket } from "socket.io-client";
 import { AlertCircle, AlertTriangle, Zap, Gauge } from "lucide-react";
 
-import DashboardStatsCard from "@/components/DashboardStatsCard";
-import AlertsTable from "@/components/AlertTable";
-
 // Dynamically import Chart to avoid SSR issues
 const LineChart = dynamic(() => import("@/components/LineChart"), {
   ssr: false,
@@ -148,8 +145,8 @@ export default function DashboardPage() {
           : "bg-green-50 dark:bg-green-900/10",
     },
     {
-      title: "High Severity",
-      value: highSeverityCount,
+      title: "Selected Machine",
+      value: selectedMachineName,
       icon: AlertTriangle,
       color: "text-orange-500",
       bgColor: "bg-orange-50 dark:bg-orange-900/10",
